@@ -1,0 +1,15 @@
+.idea/
+.DS_Store
+
+backend/target/
+backend/.mvn/
+
+frontend/node_modules/
+frontend/dist/
+frontend/dist-static/
+frontend/.angular/
+frontend/coverage/
+
+*.log
+logs/
+.run/

@@ -1,0 +1,72 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: itinerary-postgres
+    environment:
+      POSTGRES_DB: itinerary_builder
+      POSTGRES_USER: itinerary
+      POSTGRES_PASSWORD: itinerary
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U itinerary -d itinerary_builder"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    container_name: itinerary-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/itinerary_builder
+      DB_USERNAME: itinerary
+      DB_PASSWORD: itinerary
+      JWT_SECRET: change-this-development-secret-change-this-development-secret
+      SUPER_ADMIN_EMAIL: superadmin@itinerary.local
+      SUPER_ADMIN_PASSWORD: ChangeMe123!
+      MAIL_HOST: mailhog
+      MAIL_PORT: 1025
+      OPENSEARCH_URL: http://opensearch:9200
+      OPENSEARCH_ENABLED: "true"
+      SERVER_PORT: 9090
+    ports:
+      - "9090:9090"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: itinerary-frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+      - "8081:80"
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: itinerary-mailhog
+    ports:
+      - "1025:1025"
+      - "8082:8025"
+
+  opensearch:
+    image: opensearchproject/opensearch:2.15.0
+    container_name: itinerary-opensearch
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports:
+      - "9201:9200"
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+
+volumes:
+  postgres_data:
+  opensearch_data:
