@@ -32,10 +32,10 @@ services:
       SUPER_ADMIN_PASSWORD: ChangeMe123!
       MAIL_HOST: mailhog
       MAIL_PORT: 1025
-      OPENSEARCH_URL: http://opensearch:9200
-      OPENSEARCH_ENABLED: "true"
+      OPENSEARCH_URL: http://localhost:9201
+      OPENSEARCH_ENABLED: "false"
       SERVER_PORT: 9090
-      APP_SECURITY_ALLOWED_ORIGIN_PATTERNS: http://localhost:*,http://127.0.0.1:*,https://*.ngrok-free.dev,http://13.232.20.32:3000
+      APP_SECURITY_ALLOWED_ORIGIN_PATTERNS: http://localhost:*,http://127.0.0.1:*,https://*.ngrok-free.dev,http://43.204.15.192:3000
     ports:
       - "9090:9090"
 
@@ -56,18 +56,5 @@ services:
       - "1025:1025"
       - "8082:8025"
 
-  opensearch:
-    image: opensearchproject/opensearch:2.15.0
-    container_name: itinerary-opensearch
-    environment:
-      discovery.type: single-node
-      DISABLE_SECURITY_PLUGIN: "true"
-      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
-    ports:
-      - "9201:9200"
-    volumes:
-      - opensearch_data:/usr/share/opensearch/data
-
 volumes:
   postgres_data:
-  opensearch_data:

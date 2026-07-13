@@ -1,0 +1,25 @@
+services:
+  backend:
+    depends_on:
+      postgres:
+        condition: service_healthy
+      opensearch:
+        condition: service_started
+    environment:
+      OPENSEARCH_URL: http://opensearch:9200
+      OPENSEARCH_ENABLED: "true"
+
+  opensearch:
+    image: opensearchproject/opensearch:2.15.0
+    container_name: itinerary-opensearch
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports:
+      - "9201:9200"
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+
+volumes:
+  opensearch_data:

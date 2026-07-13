@@ -106,7 +106,7 @@ start_all() {
   stop_local
 
   echo "Starting Itinerary Builder Docker stack..."
-  docker compose up -d --build postgres opensearch mailhog backend frontend
+  docker compose up -d --build postgres mailhog backend frontend
   wait_for_url "backend" "http://localhost:9090/api/health" 120
   wait_for_url "frontend" "$APP_URL" 120
   open_browser
@@ -172,7 +172,7 @@ down_all() {
   stop_local
   require_command docker
   echo "Stopping all Docker services..."
-  docker compose stop backend frontend postgres opensearch mailhog
+  docker compose stop backend frontend postgres mailhog
 }
 
 status() {
