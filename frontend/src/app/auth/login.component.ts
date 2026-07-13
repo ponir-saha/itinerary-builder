@@ -36,7 +36,6 @@ import { AuthService } from '../core/auth.service';
           </button>
         </form>
 
-        <p class="hint">Default super admin: superadmin&#64;itinerary.local / ChangeMe123!</p>
       </section>
     </main>
   `
@@ -51,7 +50,7 @@ export class LoginComponent {
 
   readonly form = this.fb.nonNullable.group({
     email: ['superadmin@itinerary.local', [Validators.required, Validators.email]],
-    password: ['ChangeMe123!', Validators.required]
+    password: ['', Validators.required]
   });
 
   submit(): void {
