@@ -35,7 +35,7 @@ services:
       OPENSEARCH_URL: http://localhost:9201
       OPENSEARCH_ENABLED: "false"
       SERVER_PORT: 9090
-      APP_SECURITY_ALLOWED_ORIGIN_PATTERNS: http://localhost:*,http://127.0.0.1:*,https://*.ngrok-free.dev,http://43.204.15.192:3000
+      APP_SECURITY_ALLOWED_ORIGIN_PATTERNS: ${APP_SECURITY_ALLOWED_ORIGIN_PATTERNS:-http://localhost:*,http://127.0.0.1:*,https://*.ngrok-free.dev}
     ports:
       - "9090:9090"
 

@@ -10,24 +10,33 @@ import com.itinerarybuilder.security.CurrentUserService;
 import com.itinerarybuilder.user.UserRole;
 import jakarta.transaction.Transactional;
 import java.math.BigDecimal;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.stereotype.Service;
 
 @Service
 public class SearchService {
     private static final int MAX_LIMIT = 20;
+    private static final Duration CATALOG_CACHE_TTL = Duration.ofSeconds(30);
 
     private final CatalogService catalogService;
     private final ClientService clientService;
     private final ItineraryService itineraryService;
     private final CurrentUserService currentUserService;
     private final OpenSearchSuggestionClient openSearchClient;
+    private final Map<String, CachedCatalogDocuments> catalogDocumentsCache = new ConcurrentHashMap<>();
+
+    private record CachedCatalogDocuments(List<SearchDtos.SearchDocument> documents, Instant fetchedAt) {
+    }
 
     public SearchService(
             CatalogService catalogService,
@@ -65,7 +74,7 @@ public class SearchService {
 
     @Transactional
     public SearchDtos.ReindexResponse reindex() {
-        List<SearchDtos.SearchDocument> documents = buildIndexDocuments();
+        List<SearchDtos.SearchDocument> documents = buildIndexDocuments(true);
         int indexed = openSearchClient.index(documents);
         boolean available = openSearchClient.available();
         String message = available
@@ -76,12 +85,12 @@ public class SearchService {
 
     @Transactional
     public void reindexQuietly() {
-        openSearchClient.index(buildIndexDocuments("/catalog"));
+        openSearchClient.index(buildIndexDocuments("/catalog", true));
     }
 
     private List<SearchDtos.SearchDocument> buildRuntimeDocuments() {
         String catalogRoute = currentUserService.requireUser().getRole() == UserRole.AGENT ? "/itineraries" : "/catalog";
-        List<SearchDtos.SearchDocument> documents = new ArrayList<>(buildIndexDocuments(catalogRoute));
+        List<SearchDtos.SearchDocument> documents = new ArrayList<>(buildIndexDocuments(catalogRoute, false));
         for (ItineraryDtos.ItinerarySummaryResponse itinerary : itineraryService.list()) {
             documents.add(new SearchDtos.SearchDocument(
                     "ITINERARY",
@@ -99,12 +108,48 @@ public class SearchService {
         return documents;
     }
 
-    private List<SearchDtos.SearchDocument> buildIndexDocuments() {
+    private List<SearchDtos.SearchDocument> buildIndexDocuments(boolean forceRefresh) {
         String catalogRoute = currentUserService.requireUser().getRole() == UserRole.AGENT ? "/itineraries" : "/catalog";
-        return buildIndexDocuments(catalogRoute);
+        return buildIndexDocuments(catalogRoute, forceRefresh);
     }
 
-    private List<SearchDtos.SearchDocument> buildIndexDocuments(String catalogRoute) {
+    private List<SearchDtos.SearchDocument> buildIndexDocuments(String catalogRoute, boolean forceRefresh) {
+        List<SearchDtos.SearchDocument> documents = new ArrayList<>(catalogDocuments(catalogRoute, forceRefresh));
+        for (ClientDtos.ClientResponse client : clientService.search("")) {
+            documents.add(new SearchDtos.SearchDocument(
+                    "CLIENT",
+                    client.id(),
+                    client.fullName(),
+                    join(client.phone(), client.passportNumber(), client.email()),
+                    "/clients",
+                    "Client",
+                    null,
+                    null,
+                    null,
+                    join(client.fullName(), client.phone(), client.passportNumber(), client.email(), "client")
+            ));
+        }
+        return documents;
+    }
+
+    /**
+     * Loads hotels/tours/transports/countries/cities, the N+1-heavy part of the index, and
+     * memoizes the result briefly since this otherwise reloads the whole catalog on every
+     * search keystroke. Client/itinerary data is never cached here — only catalog data, which
+     * doesn't vary per user.
+     */
+    private List<SearchDtos.SearchDocument> catalogDocuments(String catalogRoute, boolean forceRefresh) {
+        CachedCatalogDocuments cached = catalogDocumentsCache.get(catalogRoute);
+        Instant now = Instant.now();
+        if (!forceRefresh && cached != null && Duration.between(cached.fetchedAt(), now).compareTo(CATALOG_CACHE_TTL) < 0) {
+            return cached.documents();
+        }
+        List<SearchDtos.SearchDocument> documents = buildCatalogDocuments(catalogRoute);
+        catalogDocumentsCache.put(catalogRoute, new CachedCatalogDocuments(documents, now));
+        return documents;
+    }
+
+    private List<SearchDtos.SearchDocument> buildCatalogDocuments(String catalogRoute) {
         List<SearchDtos.SearchDocument> documents = new ArrayList<>();
 
         for (CatalogDtos.CountryResponse country : catalogService.countries()) {
@@ -182,21 +227,6 @@ public class SearchService {
                     join(transport.routeName(), transport.cityName(), transport.fromLocation(), transport.toLocation(), transport.vehicleType(), transport.durationOption(), transport.cancellationPolicy(), "transport")
             ));
         }
-        for (ClientDtos.ClientResponse client : clientService.search("")) {
-            documents.add(new SearchDtos.SearchDocument(
-                    "CLIENT",
-                    client.id(),
-                    client.fullName(),
-                    join(client.phone(), client.passportNumber(), client.email()),
-                    "/clients",
-                    "Client",
-                    null,
-                    null,
-                    null,
-                    join(client.fullName(), client.phone(), client.passportNumber(), client.email(), "client")
-            ));
-        }
-
         return documents;
     }
 

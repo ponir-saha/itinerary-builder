@@ -124,6 +124,7 @@ type TransportMode = 'ALL' | 'AIRPORT_TO_HOTEL' | 'HOTEL_TO_AIRPORT' | 'INTERCIT
             </div>
           </form>
           <div class="inventory-results">
+            <p class="empty-state" *ngIf="!hotels().length">Choose a city and stay dates above, then search to see hotels.</p>
             <article class="inventory-card clickable-result" *ngFor="let hotel of hotels()" [class.selected]="selectedHotel()?.id === hotel.id" (click)="selectHotel(hotel)">
               <header>
                 <div>
@@ -168,6 +169,7 @@ type TransportMode = 'ALL' | 'AIRPORT_TO_HOTEL' | 'HOTEL_TO_AIRPORT' | 'INTERCIT
             <button class="primary-action" type="submit">Search tours</button>
           </form>
           <div class="inventory-results">
+            <p class="empty-state" *ngIf="!tours().length">Choose a city and tour date above, then search to see tours.</p>
             <article class="inventory-card clickable-result" *ngFor="let tour of tours()" [class.selected]="selectedTour()?.id === tour.id" (click)="selectTour(tour)">
               <header>
                 <div>
@@ -225,6 +227,7 @@ type TransportMode = 'ALL' | 'AIRPORT_TO_HOTEL' | 'HOTEL_TO_AIRPORT' | 'INTERCIT
             <button class="primary-action" type="submit">Search transport</button>
           </form>
           <div class="inventory-results">
+            <p class="empty-state" *ngIf="!transports().length">Choose a city and pickup date above, then search to see transport options.</p>
             <article class="inventory-card clickable-result" *ngFor="let transport of transports()" [class.selected]="selectedTransport()?.id === transport.id" (click)="selectTransport(transport)">
               <header>
                 <div>
@@ -447,17 +450,11 @@ export class ItinerariesComponent implements OnInit {
       clients: this.api.clients(this.clientSearchForm.controls.query.value),
       itineraries: this.api.itineraries(),
       cities: this.api.cities(),
-      hotels: this.api.hotels(),
-      tours: this.api.tours(),
-      transports: this.api.transports(),
       coupons: this.api.coupons(false)
     }).subscribe((data) => {
       this.clients.set(data.clients);
       this.itineraries.set(data.itineraries);
       this.cities.set(data.cities);
-      this.hotels.set(data.hotels);
-      this.tours.set(data.tours);
-      this.transports.set(data.transports);
       this.coupons.set(data.coupons);
     });
   }
@@ -561,11 +558,15 @@ export class ItinerariesComponent implements OnInit {
     if (!this.dateRangeValid()) {
       this.showError('Travel start and end date are required before hotel search.');
       this.currentStep.set('DATES');
+      this.hotels.set([]);
+      this.selectedHotel.set(null);
       return;
     }
     const dateError = this.hotelStayDateError(value.checkInDate, value.checkOutDate);
     if (dateError) {
       this.showError(dateError);
+      this.hotels.set([]);
+      this.selectedHotel.set(null);
       return;
     }
     this.api.hotels(value.cityId || undefined, value.starRating || undefined)
@@ -579,6 +580,8 @@ export class ItinerariesComponent implements OnInit {
 
   prepareAnotherCity(): void {
     this.hotelSearchForm.patchValue({ cityId: 0, starRating: 0, checkInDate: '', checkOutDate: '', roomId: 0 });
+    this.hotels.set([]);
+    this.selectedHotel.set(null);
     this.message.set('Select another city and date range, then search hotels again.');
   }
 
@@ -586,6 +589,8 @@ export class ItinerariesComponent implements OnInit {
     const date = this.tourSearchForm.controls.serviceDate.value;
     if (!this.dateWithinTravel(date)) {
       this.showError('Tour date must be between travel start and travel end dates.');
+      this.tours.set([]);
+      this.selectedTour.set(null);
       return;
     }
     const cityId = this.tourSearchForm.controls.cityId.value || undefined;
@@ -600,6 +605,8 @@ export class ItinerariesComponent implements OnInit {
     const value = this.transportSearchForm.getRawValue();
     if (!this.dateWithinTravel(value.serviceDate)) {
       this.showError('Transport date must be between travel start and travel end dates.');
+      this.transports.set([]);
+      this.selectedTransport.set(null);
       return;
     }
     this.api.transports(value.cityId || undefined)

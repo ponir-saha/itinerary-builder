@@ -22,6 +22,8 @@ public class BootstrapData implements ApplicationRunner {
     private final PasswordEncoder passwordEncoder;
     private final String superAdminEmail;
     private final String superAdminPassword;
+    private final String agentOnePassword;
+    private final String agentTwoPassword;
 
     public BootstrapData(
             AppUserRepository users,
@@ -29,7 +31,9 @@ public class BootstrapData implements ApplicationRunner {
             CatalogSeedService catalogSeedService,
             PasswordEncoder passwordEncoder,
             @Value("${app.bootstrap.super-admin-email}") String superAdminEmail,
-            @Value("${app.bootstrap.super-admin-password}") String superAdminPassword
+            @Value("${app.bootstrap.super-admin-password}") String superAdminPassword,
+            @Value("${app.bootstrap.agent-one-password}") String agentOnePassword,
+            @Value("${app.bootstrap.agent-two-password}") String agentTwoPassword
     ) {
         this.users = users;
         this.clients = clients;
@@ -37,6 +41,8 @@ public class BootstrapData implements ApplicationRunner {
         this.passwordEncoder = passwordEncoder;
         this.superAdminEmail = superAdminEmail;
         this.superAdminPassword = superAdminPassword;
+        this.agentOnePassword = agentOnePassword;
+        this.agentTwoPassword = agentTwoPassword;
     }
 
     @Override
@@ -47,8 +53,8 @@ public class BootstrapData implements ApplicationRunner {
     @Transactional
     public void restoreDemoData() {
         ensureSuperAdmin();
-        AppUser agentOne = ensureAgent("Agent One", "agent1@itinerary.local", "Agent123!", new BigDecimal("10.00"));
-        AppUser agentTwo = ensureAgent("Agent Two", "agent2@itinerary.local", "Agent123!", new BigDecimal("12.00"));
+        AppUser agentOne = ensureAgent("Agent One", "agent1@itinerary.local", agentOnePassword, new BigDecimal("10.00"));
+        AppUser agentTwo = ensureAgent("Agent Two", "agent2@itinerary.local", agentTwoPassword, new BigDecimal("12.00"));
         ensureClient("Demo Bangkok Phuket Client", "+8801700001001", "DEMO-P1001", "client1@example.com", agentOne);
         ensureClient("Demo Chiang Mai Client", "+8801700001002", "DEMO-P1002", "client2@example.com", agentTwo);
         catalogSeedService.ensureThailandDemoInventory();
