@@ -18,7 +18,8 @@ import { AuthService } from '../core/auth.service';
       <section class="login-panel">
         <div class="brand-block">
           <p class="eyebrow">Itinerary Builder</p>
-          <h1>Sign in</h1>
+          <h1>Welcome back</h1>
+          <p class="hint">Sign in to manage packages, catalog, and clients.</p>
         </div>
 
         <form [formGroup]="form" (ngSubmit)="submit()" class="form-stack">

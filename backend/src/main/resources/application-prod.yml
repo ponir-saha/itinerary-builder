@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    password: ${DB_PASSWORD}
+  jpa:
+    properties:
+      hibernate:
+        format_sql: false
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN
+    com.itinerarybuilder: INFO
+
+app:
+  security:
+    jwt-secret: ${JWT_SECRET}
+  bootstrap:
+    super-admin-password: ${SUPER_ADMIN_PASSWORD}
+    agent-one-password: ${AGENT_ONE_PASSWORD}
+    agent-two-password: ${AGENT_TWO_PASSWORD}

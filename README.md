@@ -116,6 +116,19 @@ npm install
 npm start
 ```
 
+## Production Deployment
+
+Local `docker compose up` (see above) uses safe development defaults baked into `docker-compose.yml` — no extra setup needed.
+
+For a real deployment:
+
+1. Copy `.env.example` to `.env` and fill in real values (DB password, `JWT_SECRET`, seeded-account passwords, allowed CORS origins). Never commit `.env`.
+2. Run the backend with `SPRING_PROFILES_ACTIVE=prod`. The `prod` profile (`backend/src/main/resources/application-prod.yml`) removes every insecure fallback default — the app fails fast at startup if `JWT_SECRET`, `SUPER_ADMIN_PASSWORD`, `AGENT_ONE_PASSWORD`, `AGENT_TWO_PASSWORD`, or `DB_PASSWORD` is unset — and disables verbose SQL logging.
+3. Layer `docker-compose.prod.yml` on top of `docker-compose.yml` to add OpenSearch: `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build`.
+4. Health check: `GET /actuator/health` (and the existing `GET /api/health`).
+
+Known gap: `docker-compose.prod.yml` runs OpenSearch with `DISABLE_SECURITY_PLUGIN: "true"` (no auth on the search index). Fine for a private network, but if OpenSearch is reachable beyond the app's own containers, put it behind a network boundary or enable the security plugin before going live — that's a larger OpenSearch config change and isn't handled by this repo out of the box.
+
 ## Core Workflows
 
 - Super admin creates admins and can change agent margin percentages.

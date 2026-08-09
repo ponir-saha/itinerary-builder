@@ -77,7 +77,19 @@ public class CatalogSeedService {
                 new HotelSeed("Chiang Mai", "Old City Lanna Resort", 5, "Old City", "Ratchadamnoen Road, Chiang Mai", true, "Child under 6 shares bed free.", "Extra bed THB 1200 per night.", "Free cancellation until 7 days before check-in.", "Lanna Suite", 2, 1, "5400.00"),
                 new HotelSeed("Chiang Mai", "Night Bazaar Comfort Inn", 3, "Night Bazaar", "Chang Klan Road, Chiang Mai", true, "Child under 4 shares bed free.", "Extra bed THB 600 per night.", "Non-refundable inside 3 days.", "Superior Twin", 2, 1, "1900.00"),
                 new HotelSeed("Chiang Mai", "Mae Rim Mountain Lodge", 4, "Mae Rim", "Mae Rim Road, Chiang Mai", true, "Child under 7 shares bed free.", "Extra bed THB 900 per night.", "One night charge inside 5 days.", "Mountain View Room", 2, 1, "4100.00"),
-                new HotelSeed("Chiang Mai", "Ping River Boutique Stay", 3, "Ping River", "Charoen Prathet Road, Chiang Mai", false, "Child policy on request.", "Extra bed THB 550 per night.", "Free cancellation until 4 days before check-in.", "Boutique Room", 2, 0, "2200.00")
+                new HotelSeed("Chiang Mai", "Ping River Boutique Stay", 3, "Ping River", "Charoen Prathet Road, Chiang Mai", false, "Child policy on request.", "Extra bed THB 550 per night.", "Free cancellation until 4 days before check-in.", "Boutique Room", 2, 0, "2200.00"),
+
+                new HotelSeed("Pattaya", "Jomtien Beachfront Suites", 4, "Jomtien Beach", "Jomtien Beach Road, Pattaya", true, "Child under 6 shares bed free.", "Extra bed THB 900 per night.", "Free cancellation until 5 days before check-in.", "Sea View Suite", 2, 1, "3800.00"),
+                new HotelSeed("Pattaya", "Central Pattaya Tower Hotel", 4, "Central Pattaya", "Pattaya Sai 2 Road, Pattaya", true, "Child under 7 shares bed free.", "Extra bed THB 850 per night.", "One night charge inside 5 days.", "Tower Deluxe", 2, 1, "3400.00"),
+                new HotelSeed("Pattaya", "Walking Street View Hotel", 3, "Walking Street", "Pattaya Beach Road, Pattaya", false, "Child policy on request.", "Extra bed THB 650 per night.", "Non-refundable inside 3 days.", "Superior Room", 2, 0, "2300.00"),
+                new HotelSeed("Pattaya", "Naklua Bay Resort", 5, "Naklua", "Naklua Soi 12, Pattaya", true, "Child under 6 shares bed free.", "Extra bed THB 1300 per night.", "Free cancellation until 10 days before check-in.", "Bay View Deluxe", 2, 1, "5900.00"),
+                new HotelSeed("Pattaya", "Pratumnak Hill Villas", 5, "Pratumnak Hill", "Pratumnak Soi 4, Pattaya", true, "Child under 5 shares bed free.", "Extra bed THB 1200 per night.", "Two nights charge inside 7 days.", "Hill Villa", 4, 2, "6800.00"),
+
+                new HotelSeed("Krabi", "Ao Nang Beachside Resort", 4, "Ao Nang", "Ao Nang Beach Road, Krabi", true, "Child under 6 shares bed free.", "Extra bed THB 900 per night.", "Free cancellation until 5 days before check-in.", "Beachside Deluxe", 2, 1, "3600.00"),
+                new HotelSeed("Krabi", "Railay Cliffside Lodge", 5, "Railay Beach", "Railay East, Krabi", true, "Child under 5 shares bed free.", "Extra bed THB 1300 per night.", "Free cancellation until 10 days before check-in.", "Cliffside Suite", 2, 1, "6200.00"),
+                new HotelSeed("Krabi", "Krabi Town Riverside Inn", 3, "Krabi Town", "Utarakit Road, Krabi Town", true, "Child under 4 shares bed free.", "Extra bed THB 550 per night.", "Non-refundable inside 3 days.", "Riverside Room", 2, 1, "2000.00"),
+                new HotelSeed("Krabi", "Klong Muang Garden Resort", 4, "Klong Muang Beach", "Klong Muang Road, Krabi", true, "Child under 7 shares bed free.", "Extra bed THB 950 per night.", "One night charge inside 5 days.", "Garden Bungalow", 2, 1, "3900.00"),
+                new HotelSeed("Krabi", "Noppharat Thara Beach Hotel", 3, "Noppharat Thara", "Noppharat Thara Road, Krabi", false, "Child policy on request.", "Extra bed THB 600 per night.", "Free cancellation until 4 days before check-in.", "Standard Room", 2, 0, "2100.00")
         ).forEach(this::ensureHotel);
     }
 
@@ -99,7 +111,19 @@ public class CatalogSeedService {
                 new TourSeed("Chiang Mai", "Elephant Sanctuary Visit", "Ethical elephant sanctuary day visit.", "2500.00", "2000.00", "One day charge inside 72 hours."),
                 new TourSeed("Chiang Mai", "Doi Inthanon National Park", "Full day national park and waterfall tour.", "2200.00", "1700.00", "Free cancellation until 72 hours before tour."),
                 new TourSeed("Chiang Mai", "Thai Cooking Class", "Half day market visit and cooking class.", "1400.00", "1000.00", "Free cancellation until 24 hours before class."),
-                new TourSeed("Chiang Mai", "Night Safari", "Evening safari tour with transfers.", "1500.00", "1100.00", "Non-refundable inside 48 hours.")
+                new TourSeed("Chiang Mai", "Night Safari", "Evening safari tour with transfers.", "1500.00", "1100.00", "Non-refundable inside 48 hours."),
+
+                new TourSeed("Pattaya", "Coral Island Speedboat Tour", "Full day Koh Larn island tour by speedboat.", "1400.00", "1050.00", "Free cancellation until 48 hours before tour."),
+                new TourSeed("Pattaya", "Nong Nooch Tropical Garden", "Half day garden and cultural show tour.", "1100.00", "800.00", "Free cancellation until 24 hours before tour."),
+                new TourSeed("Pattaya", "Sanctuary of Truth and City Tour", "Half day sightseeing and temple tour.", "950.00", "700.00", "One day charge inside 48 hours."),
+                new TourSeed("Pattaya", "Pattaya Floating Market", "Half day floating market and boat ride.", "850.00", "600.00", "Free cancellation until 24 hours before tour."),
+                new TourSeed("Pattaya", "Alcazar Cabaret Show", "Evening cabaret show ticket with transfers.", "1200.00", "900.00", "Non-refundable after ticket issue."),
+
+                new TourSeed("Krabi", "Four Island Speedboat Tour", "Full day four island tour by speedboat.", "1900.00", "1450.00", "Free cancellation until 72 hours before tour."),
+                new TourSeed("Krabi", "Railay Beach and Viewpoint Hike", "Half day Railay beach and viewpoint tour.", "1300.00", "950.00", "Free cancellation until 48 hours before tour."),
+                new TourSeed("Krabi", "Emerald Pool and Hot Springs", "Full day national park and hot springs tour.", "1600.00", "1200.00", "One day charge inside 48 hours."),
+                new TourSeed("Krabi", "Krabi Town Night Market Walk", "Evening guided night market food walk.", "750.00", "550.00", "Free cancellation until 24 hours before tour."),
+                new TourSeed("Krabi", "Sea Cave Canoeing", "Half day sea cave canoeing tour.", "1450.00", "1100.00", "Non-refundable inside 48 hours.")
         ).forEach(this::ensureTour);
     }
 
@@ -121,7 +145,19 @@ public class CatalogSeedService {
                 new TransportSeed("Chiang Mai", "Hotel to Chiang Mai Airport", "Chiang Mai Hotel", "Chiang Mai Airport", "SUV", 4, 4, "One way", "950.00", "Free cancellation until 24 hours before pickup."),
                 new TransportSeed("Chiang Mai", "Chiang Mai City Charter 6 Hours", "Chiang Mai Hotel", "Chiang Mai City", "Van", 6, 6, "6 hours", "2800.00", "One day charge inside 24 hours."),
                 new TransportSeed("Chiang Mai", "Doi Suthep Half Day Transfer", "Chiang Mai Hotel", "Doi Suthep", "Van", 6, 6, "3 hours", "2200.00", "Free cancellation until 24 hours before pickup."),
-                new TransportSeed("Chiang Mai", "Chiang Mai Full Day Charter", "Chiang Mai Hotel", "Chiang Mai Province", "Van", 8, 8, "Full day", "4300.00", "One day charge inside 24 hours.")
+                new TransportSeed("Chiang Mai", "Chiang Mai Full Day Charter", "Chiang Mai Hotel", "Chiang Mai Province", "Van", 8, 8, "Full day", "4300.00", "One day charge inside 24 hours."),
+
+                new TransportSeed("Pattaya", "U-Tapao Airport to Pattaya Hotel", "U-Tapao Airport", "Pattaya Hotel", "Sedan", 2, 2, "One way", "850.00", "Free cancellation until 24 hours before pickup."),
+                new TransportSeed("Pattaya", "Pattaya Hotel to Suvarnabhumi Airport", "Pattaya Hotel", "Suvarnabhumi Airport", "SUV", 4, 4, "One way", "1600.00", "Free cancellation until 24 hours before pickup."),
+                new TransportSeed("Pattaya", "Pattaya City Van Charter 6 Hours", "Pattaya Hotel", "Pattaya City", "Van", 6, 6, "6 hours", "3000.00", "One day charge inside 24 hours."),
+                new TransportSeed("Pattaya", "Pattaya to Bangkok Transfer", "Pattaya Hotel", "Bangkok Hotel", "Van", 6, 6, "Intercity one way", "3800.00", "Free cancellation until 48 hours before pickup."),
+                new TransportSeed("Pattaya", "Pattaya Full Day Charter", "Pattaya Hotel", "Pattaya City", "Van", 8, 8, "Full day", "4900.00", "One day charge inside 24 hours."),
+
+                new TransportSeed("Krabi", "Krabi Airport to Ao Nang Hotel", "Krabi Airport", "Ao Nang Hotel", "Sedan", 2, 2, "One way", "900.00", "Free cancellation until 24 hours before pickup."),
+                new TransportSeed("Krabi", "Ao Nang Hotel to Krabi Airport", "Ao Nang Hotel", "Krabi Airport", "SUV", 4, 4, "One way", "1200.00", "Free cancellation until 24 hours before pickup."),
+                new TransportSeed("Krabi", "Krabi City Van Charter 6 Hours", "Krabi Hotel", "Krabi Town", "Van", 6, 6, "6 hours", "3300.00", "One day charge inside 24 hours."),
+                new TransportSeed("Krabi", "Krabi to Phuket Transfer", "Krabi Hotel", "Phuket Hotel", "Van", 6, 6, "Intercity one way", "5200.00", "Free cancellation until 48 hours before pickup."),
+                new TransportSeed("Krabi", "Krabi Full Day Charter", "Krabi Hotel", "Krabi Province", "Van", 8, 8, "Full day", "4600.00", "One day charge inside 24 hours.")
         ).forEach(this::ensureTransport);
     }
 
@@ -150,7 +186,8 @@ public class CatalogSeedService {
     private void ensureHotel(HotelSeed seed) {
         City city = requireCity(seed.cityName());
         Hotel hotel = hotels.findAll().stream()
-                .filter(candidate -> candidate.getName().equalsIgnoreCase(seed.name()))
+                .filter(candidate -> candidate.getName().equalsIgnoreCase(seed.name())
+                        && candidate.getCity().getId().equals(city.getId()))
                 .findFirst()
                 .orElseGet(Hotel::new);
         hotel.setCity(city);
@@ -188,7 +225,8 @@ public class CatalogSeedService {
     private void ensureTour(TourSeed seed) {
         City city = requireCity(seed.cityName());
         Tour tour = tours.findAll().stream()
-                .filter(candidate -> candidate.getName().equalsIgnoreCase(seed.name()))
+                .filter(candidate -> candidate.getName().equalsIgnoreCase(seed.name())
+                        && candidate.getCity().getId().equals(city.getId()))
                 .findFirst()
                 .orElseGet(Tour::new);
         tour.setCity(city);
@@ -210,7 +248,8 @@ public class CatalogSeedService {
     private void ensureTransport(TransportSeed seed) {
         City city = requireCity(seed.cityName());
         Transport transport = transports.findAll().stream()
-                .filter(candidate -> candidate.getRouteName().equalsIgnoreCase(seed.routeName()))
+                .filter(candidate -> candidate.getRouteName().equalsIgnoreCase(seed.routeName())
+                        && candidate.getCity().getId().equals(city.getId()))
                 .findFirst()
                 .orElseGet(Transport::new);
         transport.setCity(city);

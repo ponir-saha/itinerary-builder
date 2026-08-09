@@ -1,21 +1,32 @@
 :root {
   color-scheme: light;
-  --ink: #17212f;
-  --muted: #667085;
-  --line: #d8e1ea;
+  --ink: #0f172a;
+  --ink-soft: #1e293b;
+  --muted: #64748b;
+  --muted-soft: #94a3b8;
+  --line: #e2e8f0;
+  --line-soft: #edf1f7;
   --panel: #ffffff;
-  --page: #f4f7fb;
-  --brand: #0d766f;
-  --brand-strong: #0a5f5a;
-  --brand-soft: #e7f6f3;
-  --accent: #a15c12;
-  --accent-soft: #fff6e8;
+  --page: #f5f7fb;
+  --brand: #0d9488;
+  --brand-strong: #0b7a70;
+  --brand-soft: #e6f7f4;
+  --accent: #b45309;
+  --accent-soft: #fef3e2;
   --violet: #4f46e5;
   --violet-soft: #eef2ff;
-  --danger: #b42318;
-  --focus: rgba(15, 118, 110, 0.2);
-  --shadow: 0 18px 54px rgba(15, 23, 42, 0.1);
-  --shadow-soft: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --focus: rgba(13, 148, 136, 0.25);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --shadow: 0 12px 32px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-soft: 0 8px 22px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 24px 64px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
 }
 
 * {
@@ -27,10 +38,10 @@ body {
   margin: 0;
   min-height: 100%;
   font-size: 15px;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: var(--ink);
-  background:
-    linear-gradient(180deg, #edf2f8 0%, #fafbfd 44%, #f5f8f7 100%);
+  letter-spacing: -0.006em;
+  background: var(--page);
 }
 
 a {
@@ -48,16 +59,16 @@ textarea {
 button,
 .primary-action,
 .secondary-action {
-  min-height: 34px;
+  min-height: 36px;
   border: 1px solid var(--line);
-  border-radius: 7px;
-  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
   font-size: 0.9rem;
   cursor: pointer;
   background: #fff;
   color: var(--ink);
   white-space: nowrap;
-  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06);
+  box-shadow: var(--shadow-xs);
   transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
   position: relative;
 }
@@ -110,20 +121,24 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--brand), #176b87);
+  gap: 6px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-strong));
   border-color: var(--brand);
   color: #fff;
   font-weight: 700;
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.22);
 }
 
 .primary-action:hover {
   background: var(--brand-strong);
+  box-shadow: 0 10px 24px rgba(13, 148, 136, 0.28);
 }
 
 .secondary-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   background: #fff;
   font-weight: 650;
 }
@@ -132,10 +147,10 @@ input,
 select,
 textarea {
   width: 100%;
-  min-height: 36px;
+  min-height: 38px;
   border: 1px solid var(--line);
-  border-radius: 7px;
-  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
   background: #fff;
   color: var(--ink);
   transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
@@ -145,7 +160,7 @@ input:focus,
 select:focus,
 textarea:focus {
   border-color: var(--brand);
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.08);
+  box-shadow: 0 0 0 3px var(--focus);
 }
 
 textarea {
@@ -184,15 +199,22 @@ label {
   position: relative;
   overflow: hidden;
   background:
-    linear-gradient(135deg, rgba(15, 118, 110, 0.84), rgba(180, 83, 9, 0.62)),
+    linear-gradient(135deg, rgba(11, 122, 112, 0.9), rgba(79, 70, 229, 0.55)),
     url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80") center/cover;
+}
+
+.login-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 15% 85%, rgba(255, 255, 255, 0.18), transparent 45%);
 }
 
 .route-map {
   position: absolute;
   inset: 12%;
   border: 1px solid rgba(255, 255, 255, 0.38);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
 }
 
 .route-map span {
@@ -201,6 +223,7 @@ label {
   height: 12px;
   border-radius: 999px;
   background: #fff;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.18);
 }
 
 .route-map span:nth-child(1) { left: 16%; top: 24%; }
@@ -221,21 +244,28 @@ label {
 .page-heading h1 {
   margin: 0;
   font-size: clamp(1.55rem, 2.5vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1.08;
 }
 
 .eyebrow {
   margin: 0 0 8px;
   color: var(--accent);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
-  letter-spacing: 0;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .hint,
 .muted {
   color: var(--muted);
+}
+
+.brand-block .hint {
+  margin: 8px 0 0;
+  font-size: 0.92rem;
 }
 
 .error {
@@ -280,7 +310,7 @@ label {
 
 .app-shell {
   display: grid;
-  grid-template-columns: 238px minmax(0, 1fr);
+  grid-template-columns: 250px minmax(0, 1fr);
   min-height: 100vh;
 }
 
@@ -288,10 +318,11 @@ label {
   position: sticky;
   top: 0;
   height: 100vh;
-  padding: 18px;
-  border-right: 1px solid var(--line);
+  padding: 20px 16px;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
   background:
-    linear-gradient(180deg, #101827 0%, #172033 55%, #111827 100%);
+    radial-gradient(circle at 0% 0%, rgba(13, 148, 136, 0.25), transparent 40%),
+    linear-gradient(180deg, #0b1220 0%, #111a2e 55%, #0b1220 100%);
   color: #f8fafc;
 }
 
@@ -302,6 +333,7 @@ label {
   min-height: 40px;
   font-size: 0.94rem;
   font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .brand-copy {
@@ -331,7 +363,7 @@ label {
   align-items: center;
   gap: 12px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 10px;
   background: #fbfdff;
 }
@@ -349,10 +381,11 @@ label {
   display: inline-grid;
   flex: 0 0 auto;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
   background: linear-gradient(135deg, var(--brand), var(--violet));
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
 }
 
 .brand-logo {
@@ -360,7 +393,7 @@ label {
   width: 38px;
   height: 38px;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: #fff;
   object-fit: contain;
   padding: 3px;
@@ -369,27 +402,50 @@ label {
 
 .nav-list {
   display: grid;
-  gap: 6px;
-  margin-top: 22px;
+  gap: 3px;
+  margin-top: 26px;
 }
 
 .nav-list a {
   display: flex;
   align-items: center;
-  min-height: 36px;
-  border-radius: 7px;
-  padding: 0 10px;
-  font-size: 0.9rem;
-  color: #cbd5e1;
-  font-weight: 720;
+  gap: 11px;
+  min-height: 38px;
+  border-radius: var(--radius-sm);
+  padding: 0 11px;
+  font-size: 0.89rem;
+  color: #94a3b8;
+  font-weight: 650;
   transition: background 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+
+.nav-list a svg {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  opacity: 0.85;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .nav-list a.active,
 .nav-list a:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
   color: #fff;
   transform: translateX(2px);
+}
+
+.nav-list a.active {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.35), rgba(13, 148, 136, 0.14));
+  box-shadow: inset 0 0 0 1px rgba(13, 148, 136, 0.4);
+  font-weight: 750;
+}
+
+.nav-list a.active svg {
+  opacity: 1;
 }
 
 .workspace {
@@ -404,11 +460,11 @@ label {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 66px;
-  padding: 0 24px;
-  border-bottom: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
+  min-height: 68px;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
 }
 
 .topbar div {
@@ -448,11 +504,11 @@ label {
   z-index: 5;
   display: grid;
   gap: 6px;
-  border: 1px solid #dbe4ee;
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   padding: 8px;
   background: #fff;
-  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.18);
+  box-shadow: var(--shadow-lg);
 }
 
 .suggestion-menu button {
@@ -508,8 +564,8 @@ label {
 .command-center,
 .journey-strip,
 .pricing-ribbon {
-  border: 1px solid rgba(216, 225, 234, 0.95);
-  border-radius: 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
   background: #fff;
   box-shadow: var(--shadow);
 }
@@ -519,14 +575,16 @@ label {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 20px;
+  padding: 24px;
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(231, 246, 243, 0.72) 58%, rgba(238, 242, 255, 0.78));
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(230, 247, 244, 0.75) 58%, rgba(238, 242, 255, 0.8));
 }
 
 .command-center h2 {
   margin: 0 0 8px;
   font-size: clamp(1.15rem, 1.8vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
 }
 
 .command-center p {
@@ -588,10 +646,10 @@ label {
 .panel,
 .metric-card,
 .version-panel {
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
   background: var(--panel);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
 }
 
 .panel,
@@ -603,7 +661,7 @@ label {
 .panel {
   display: grid;
   gap: 15px;
-  padding: 18px;
+  padding: 20px;
 }
 
 .compact-metrics .metric-card {
@@ -614,6 +672,8 @@ label {
 .version-panel h2 {
   margin: 0;
   font-size: 1.06rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
 }
 
 .metric-grid {
@@ -626,24 +686,28 @@ label {
   display: grid;
   gap: 8px;
   min-height: 98px;
-  padding: 15px;
+  padding: 16px 17px;
   background:
     linear-gradient(180deg, #ffffff, #fbfcff);
   transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
 }
 
 a.metric-card:hover {
-  border-color: rgba(15, 118, 110, 0.35);
-  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.12);
+  border-color: rgba(13, 148, 136, 0.35);
+  box-shadow: var(--shadow-lg);
   transform: translateY(-2px);
 }
 
 .metric-card span {
   color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
 }
 
 .metric-card strong {
-  font-size: 1.65rem;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .sales-grid {
@@ -685,7 +749,7 @@ a.metric-card:hover {
   gap: 12px;
   min-width: 0;
   border: 1px solid #e6edf5;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 14px;
   background: #f8fafc;
 }
@@ -813,7 +877,7 @@ a.metric-card:hover {
   flex-wrap: wrap;
   gap: 8px;
   border: 1px solid rgba(216, 225, 234, 0.9);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 8px;
   background: rgba(255, 255, 255, 0.78);
   box-shadow: var(--shadow-soft);
@@ -881,15 +945,25 @@ a.metric-card:hover {
   gap: 12px;
 }
 
+.inventory-results .empty-state {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 24px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  text-align: center;
+  color: var(--muted);
+}
+
 .inventory-card {
   display: grid;
   gap: 9px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
+  padding: 14px;
   background:
     linear-gradient(180deg, #fff, #fbfcff);
-  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+  box-shadow: var(--shadow-xs);
   transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease;
 }
 
@@ -927,14 +1001,14 @@ a.metric-card:hover {
 
 .clickable-result:hover,
 .inventory-card.selected {
-  border-color: rgba(15, 118, 110, 0.42);
+  border-color: rgba(13, 148, 136, 0.42);
   background: #fbfffe;
-  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.11);
+  box-shadow: var(--shadow-lg);
   transform: translateY(-2px);
 }
 
 .inventory-card.selected {
-  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12), 0 18px 40px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.15), var(--shadow-lg);
 }
 
 .detail-grid {
@@ -970,12 +1044,13 @@ a.metric-card:hover {
   align-items: center;
   justify-content: center;
   width: fit-content;
-  min-height: 22px;
+  min-height: 23px;
   border: 1px solid var(--brand);
-  border-radius: 999px;
-  padding: 3px 8px;
-  font-size: 0.7rem;
-  font-weight: 850;
+  border-radius: var(--radius-full);
+  padding: 3px 9px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1058,7 +1133,7 @@ a.metric-card:hover {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   border: 1px solid #e5edf5;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 12px;
   background: #fbfdff;
 }
@@ -1067,7 +1142,7 @@ a.metric-card:hover {
   display: grid;
   gap: 12px;
   border: 1px solid #dbe7ef;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 14px;
   background: linear-gradient(180deg, #ffffff, #f8fbfd);
 }
@@ -1096,7 +1171,7 @@ a.metric-card:hover {
 .validation-note {
   margin: 0;
   border: 1px solid #fed7aa;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 10px 12px;
   background: #fff7ed;
   color: #9a3412;
@@ -1112,7 +1187,7 @@ a.metric-card:hover {
 .currency-note {
   margin: 0;
   border: 1px solid #fde4bd;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 10px 12px;
   background: var(--accent-soft);
   color: #92400e;
@@ -1146,7 +1221,7 @@ a.metric-card:hover {
   align-items: center;
   min-height: 44px;
   border-bottom: 1px solid #edf1f6;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 8px 10px;
   transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
@@ -1216,7 +1291,7 @@ a.metric-card:hover {
 .empty-state {
   margin: 0;
   border: 1px dashed var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 16px;
   background: #fbfdff;
   color: var(--muted);
@@ -1286,7 +1361,7 @@ a.metric-card:hover {
   justify-content: space-between;
   min-height: 44px;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 0 12px;
   background: #f8fafc;
   color: #243447;
@@ -1380,7 +1455,7 @@ a.metric-card:hover {
 .edit-banner {
   margin: 0;
   border: 1px solid rgba(79, 70, 229, 0.22);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 11px 13px;
   background: var(--violet-soft);
   color: #3730a3;
@@ -1415,14 +1490,14 @@ a.metric-card:hover {
   display: grid;
   gap: 10px;
   border: 1px solid rgba(15, 118, 110, 0.16);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 14px;
   background: #f8fffd;
 }
 
 .chat-history-search {
   border: 1px solid #e4edf4;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 11px;
   background: #fff;
 }
@@ -1549,7 +1624,7 @@ a.metric-card:hover {
 
 .chat-bubble {
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border-top-left-radius: 2px;
   max-width: 100%;
   padding: 7px 9px 5px;
@@ -1841,7 +1916,7 @@ a.metric-card:hover {
   display: block;
   width: min(320px, 64vw);
   max-height: 260px;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   object-fit: cover;
   border: 1px solid rgba(15, 23, 42, 0.08);
   background: #fff;
@@ -1852,7 +1927,7 @@ a.metric-card:hover {
   gap: 2px;
   min-width: min(280px, 58vw);
   border: 1px solid rgba(15, 118, 110, 0.18);
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   padding: 10px 12px;
   background: rgba(255, 255, 255, 0.74);
 }
@@ -1939,7 +2014,7 @@ a.metric-card:hover {
   display: grid;
   gap: 12px;
   border: 1px solid #dbe4ee;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 14px;
   background: #fbfdff;
 }
@@ -1974,7 +2049,7 @@ a.metric-card:hover {
 .notice {
   margin: 0;
   border-left: 4px solid var(--brand);
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   padding: 12px 14px;
   background: #ecfdf5;
   color: #064e3b;
@@ -1996,10 +2071,10 @@ a.metric-card:hover {
   max-height: min(720px, calc(100vh - 40px));
   overflow: auto;
   border: 1px solid rgba(255, 255, 255, 0.75);
-  border-radius: 10px;
-  padding: 20px;
+  border-radius: var(--radius-lg);
+  padding: 22px;
   background: #fff;
-  box-shadow: 0 26px 80px rgba(15, 23, 42, 0.28);
+  box-shadow: 0 32px 90px rgba(15, 23, 42, 0.3);
   animation: modalIn 0.18s ease-out;
 }
 
@@ -2066,12 +2141,12 @@ a.metric-card:hover {
   display: grid;
   gap: 3px;
   max-width: min(360px, calc(100vw - 36px));
-  border: 1px solid rgba(15, 118, 110, 0.22);
-  border-radius: 8px;
+  border: 1px solid rgba(13, 148, 136, 0.22);
+  border-radius: var(--radius-md);
   padding: 13px 16px;
   background: #ecfdf5;
   color: #064e3b;
-  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.16);
+  box-shadow: var(--shadow-lg);
   animation: toastIn 0.22s ease-out;
 }
 
